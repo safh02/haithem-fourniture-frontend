@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 const base = 'http://127.0.0.1:3100';
 for (const [path, lang, dir] of [
   ['/', 'ar', 'rtl'],
+  ['/', 'fr', 'ltr'],
   ['/ar/catalogue?cat=tables', 'ar', 'rtl'],
   ['/fr', 'fr', 'ltr'],
   ['/fr/catalogue?cat=decorations', 'fr', 'ltr'],
@@ -12,11 +13,19 @@ for (const [path, lang, dir] of [
   ['/fr/contact', 'fr', 'ltr'],
   ['/ar/a-propos', 'ar', 'rtl'],
 ]) {
-  const response = await fetch(base + path, {
+  const options = {
     headers: { 'Accept-Language': lang },
+    redirect: 'manual',
     signal: AbortSignal.timeout(15000),
-  });
-  assert.equal(response.status, 200, path);
+  };
+  let response = await fetch(base + path, options);
+  if (path === '/') {
+    assert.ok([307, 308].includes(response.status), 'Expected locale redirect');
+    const dest = new URL(response.headers.get('location'), base);
+    assert.equal(dest.pathname, '/' + lang);
+    response = await fetch(base + dest.pathname, options);
+  }
+  assert.equal(response.status, 200, path + ' location ' + response.headers.get('location'));
   const html = await response.text();
   assert.ok(html.includes('lang="' + lang + '"'), path + ' language');
   assert.ok(html.includes('dir="' + dir + '"'), path + ' direction');
