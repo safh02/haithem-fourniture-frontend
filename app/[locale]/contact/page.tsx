@@ -1,29 +1,14 @@
 'use client';
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://haithem-fourniture-backend-production.up.railway.app';
+import { showroomNumber } from '@/lib/showroom';
+import { useEnquiry } from '@/lib/useEnquiry';
 
 export default function ContactPage() {
   const locale = useLocale();
   const t = useTranslations('contact');
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' });
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSending(true);
-    try {
-      await fetch(`${API}/api/quotes`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, locale }),
-      });
-      setSent(true);
-    } catch { }
-    setSending(false);
-  };
+  const { sending, sent, error, handleSubmit } = useEnquiry(form);
 
   return (
     <div className="min-h-screen bg-[#EDE8D0] pt-16">
@@ -46,10 +31,11 @@ export default function ContactPage() {
                 <svg className="w-5 h-5 text-[#008E47] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <span>{t('hours')}</span>
               </div>
-              <div className="flex gap-3">
-                <svg className="w-5 h-5 text-[#008E47] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                <span className="text-[#008E47] font-medium">TODO: +213 XXX XXX XXX</span>
-              </div>
+              {showroomNumber && (
+                <a dir="ltr" href={`tel:+${showroomNumber}`} className="inline-block text-green-dark font-medium underline">
+                  +{showroomNumber}
+                </a>
+              )}
             </div>
           </div>
 
@@ -74,7 +60,7 @@ export default function ContactPage() {
         {/* Form */}
         <div className="lg:col-span-3">
           {sent ? (
-            <div className="bg-[#008E47]/10 border border-[#008E47]/30 p-8 text-center">
+            <div role="status" className="bg-[#008E47]/10 border border-[#008E47]/30 p-8 text-center">
               <svg className="w-12 h-12 text-[#008E47] mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <h3 className="font-display text-xl font-bold text-dark mb-2">
                 {locale === 'ar' ? 'شكراً لك!' : 'Message envoyé !'}
@@ -84,37 +70,38 @@ export default function ContactPage() {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} aria-busy={sending} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-[12px] text-dark/60 uppercase tracking-wider mb-2">{t('form_name')} *</label>
-                  <input
+                  <label htmlFor="name" className="block text-sm text-dark/80 mb-2">{t('form_name')} *</label>
+                  <input id="name" maxLength={255} autoComplete="name"
                     required value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                    className="w-full bg-white border-0 border-b-2 border-[#EDE8D0] focus:border-[#008E47] outline-none px-0 py-3 text-[14px] transition-colors"
+                    className="w-full bg-white border-0 border-b-2 border-[#EDE8D0] focus:border-[#008E47] outline-none px-0 py-3 text-base transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-[12px] text-dark/60 uppercase tracking-wider mb-2">{t('form_phone')} *</label>
-                  <input
+                  <label htmlFor="phone" className="block text-sm text-dark/80 mb-2">{t('form_phone')} *</label>
+                  <input id="phone" maxLength={50} autoComplete="tel" dir="ltr"
                     required type="tel" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
-                    className="w-full bg-white border-0 border-b-2 border-[#EDE8D0] focus:border-[#008E47] outline-none px-0 py-3 text-[14px] transition-colors"
+                    className="w-full bg-white border-0 border-b-2 border-[#EDE8D0] focus:border-[#008E47] outline-none px-0 py-3 text-base transition-colors"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-[12px] text-dark/60 uppercase tracking-wider mb-2">{t('form_email')}</label>
-                <input
+                <label htmlFor="email" className="block text-sm text-dark/80 mb-2">{t('form_email')}</label>
+                <input id="email" maxLength={255} autoComplete="email" dir="ltr"
                   type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                  className="w-full bg-white border-0 border-b-2 border-[#EDE8D0] focus:border-[#008E47] outline-none px-0 py-3 text-[14px] transition-colors"
+                  className="w-full bg-white border-0 border-b-2 border-[#EDE8D0] focus:border-[#008E47] outline-none px-0 py-3 text-base transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-[12px] text-dark/60 uppercase tracking-wider mb-2">{t('form_message')} *</label>
-                <textarea
+                <label htmlFor="message" className="block text-sm text-dark/80 mb-2">{t('form_message')} *</label>
+                <textarea id="message"
                   required rows={5} value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
-                  className="w-full bg-white border-0 border-b-2 border-[#EDE8D0] focus:border-[#008E47] outline-none px-0 py-3 text-[14px] transition-colors resize-none"
+                  className="w-full bg-white border-0 border-b-2 border-[#EDE8D0] focus:border-[#008E47] outline-none px-0 py-3 text-base transition-colors resize-none"
                 />
               </div>
+              {error && <p role="alert" className="text-sm font-medium text-red-800">{error}</p>}
               <button
                 type="submit"
                 disabled={sending}

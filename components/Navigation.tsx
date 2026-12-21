@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import { categories } from '@/lib/storefront.mjs';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
 
@@ -10,20 +11,17 @@ export default function Navigation() {
   const router = useRouter();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const isRTL = locale === 'ar';
 
   const otherLocale = locale === 'ar' ? 'fr' : 'ar';
   const switchLang = () => {
-    const newPath = pathname.replace(`/${locale}`, '') || '/';
-    router.push(`/${otherLocale}${newPath}`);
+    const path = pathname.replace(/^\/(ar|fr)(?=\/|$)/, '');
+    setMenuOpen(false);
+    router.push(`/${otherLocale}${path === '/' ? '' : path}${window.location.search}${window.location.hash}`);
   };
 
   const navLinks = [
     { href: '/', label: t('home') },
-    { href: '/catalogue?cat=canapes', label: t('sofas') },
-    { href: '/catalogue?cat=tables', label: t('tables') },
-    { href: '/catalogue?cat=lustres', label: t('chandeliers') },
-    { href: '/catalogue?cat=decoration', label: t('decoration') },
+    ...categories.map(({ slug, label }) => ({ href: '/catalogue?cat=' + slug, label: t(label) })),
     { href: '/realisations', label: t('gallery') },
     { href: '/a-propos', label: t('about') },
     { href: '/contact', label: t('contact') },

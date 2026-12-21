@@ -1,6 +1,8 @@
 'use client';
 import { useTranslations, useLocale } from 'next-intl';
 import Link from 'next/link';
+import { categories } from '@/lib/storefront.mjs';
+import { showroomNumber } from '@/lib/showroom';
 
 export default function Footer() {
   const t = useTranslations('footer');
@@ -42,8 +44,8 @@ export default function Footer() {
           <div>
             <h4 className="text-white text-[12px] font-semibold tracking-[0.2em] uppercase mb-5">{t('shop')}</h4>
             <ul className="space-y-3 text-[13px]">
-              {['sofas','tables','chandeliers','decoration'].map(k => (
-                <li key={k}><Link href={`/${locale}/catalogue?cat=${k}`} className="hover:text-[#C9A84C] transition-colors">{n(k as any)}</Link></li>
+              {categories.map(({ slug, label }) => (
+                <li key={slug}><Link href={`/${locale}/catalogue?cat=${slug}`} className="hover:text-[#C9A84C] transition-colors">{n(label)}</Link></li>
               ))}
             </ul>
           </div>
@@ -68,7 +70,7 @@ export default function Footer() {
             <div className="text-[12px] space-y-1">
               <p className="text-white/40 uppercase tracking-wider text-[10px] mb-2">Showroom</p>
               <p>{locale === 'ar' ? 'شارع بحلولي — العلمة، سطيف' : 'Rue Bahlouli — El-Eulma, Sétif'}</p>
-              <p className="text-[#008E47]">TODO: +213 XXX XXX XXX</p>
+              {showroomNumber && <a dir="ltr" href={`tel:+${showroomNumber}`}>+{showroomNumber}</a>}
             </div>
           </div>
         </div>

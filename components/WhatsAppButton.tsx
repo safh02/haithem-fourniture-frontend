@@ -1,14 +1,15 @@
 'use client';
 import { useLocale } from 'next-intl';
+import { whatsappHref } from '@/lib/showroom';
 
-const WHATSAPP_NUMBER = '+213XXXXXXXXX'; // TODO: replace with real number
 const WHATSAPP_MSG_AR = 'مرحبا، أريد الاستفسار عن الأثاث';
 const WHATSAPP_MSG_FR = 'Bonjour, je voudrais des informations sur le mobilier';
 
 export default function WhatsAppButton() {
   const locale = useLocale();
   const msg = locale === 'ar' ? WHATSAPP_MSG_AR : WHATSAPP_MSG_FR;
-  const href = `https://wa.me/${WHATSAPP_NUMBER.replace(/\+/g, '')}?text=${encodeURIComponent(msg)}`;
+  const href = whatsappHref(msg);
+  if (!href) return null;
 
   return (
     <a

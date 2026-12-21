@@ -1,30 +1,25 @@
 'use client';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { productId } from '@/lib/storefront.mjs';
 import { useLocale } from 'next-intl';
-
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://haithem-fourniture-backend-production.up.railway.app';
+import { useEnquiry } from '@/lib/useEnquiry';
 
 export default function DevisPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream" aria-busy="true" />}>
+      <DevisForm />
+    </Suspense>
+  );
+}
+
+function DevisForm() {
+  const selectedProduct = productId(useSearchParams().get('product'));
   const locale = useLocale();
   const [form, setForm] = useState({
-    name: '', phone: '', email: '', wilaya: '', type: '', dimensions: '', budget: '', message: ''
+    name: '', phone: '', email: '', wilaya: '', type: '', dimensions: '', message: ''
   });
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSending(true);
-    try {
-      await fetch(`${API}/api/quotes`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, locale }),
-      });
-      setSent(true);
-    } catch {}
-    setSending(false);
-  };
+  const { sending, sent, error, handleSubmit } = useEnquiry(form, selectedProduct);
 
   const L = (ar: string, fr: string) => locale === 'ar' ? ar : fr;
 
@@ -45,38 +40,43 @@ export default function DevisPage() {
 
       <div className="max-w-2xl mx-auto px-4 sm:px-8 py-16">
         {sent ? (
-          <div className="bg-[#008E47]/10 border border-[#008E47]/30 p-10 text-center">
+          <div role="status" className="bg-[#008E47]/10 border border-[#008E47]/30 p-10 text-center">
             <svg className="w-14 h-14 text-[#008E47] mx-auto mb-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <h2 className="font-display text-2xl font-bold text-dark mb-3">
               {L('تم إرسال طلبك!', 'Demande envoyée !')}
             </h2>
             <p className="text-dark/60 text-[15px]">
-              {L('سنتواصل معك خلال 24 ساعة بعرض سعر مفصل.', 'Nous vous contacterons dans les 24h avec un devis détaillé.')}
+              {L('تلقّينا طلبك وسنتواصل معك بخصوص عرض السعر.', 'Nous avons reçu votre demande. Notre équipe vous contactera pour le devis.')}
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6 bg-white p-8 shadow-sm">
+          <form onSubmit={handleSubmit} aria-busy={sending} className="space-y-6 bg-white p-8 shadow-sm">
+            {selectedProduct && (
+              <p className="text-base text-green-dark">
+                {L('مرجع المنتج', 'Référence du produit')} <bdi>#{selectedProduct}</bdi>
+              </p>
+            )}
             <h2 className="font-display text-xl font-bold text-dark mb-6">
               {L('معلوماتك الشخصية', 'Vos informations')}
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className="block text-[11px] text-dark/50 uppercase tracking-wider mb-2">{L('الاسم الكامل', 'Nom complet')} *</label>
-                <input required value={form.name} onChange={e => setForm(f => ({...f, name: e.target.value}))}
-                  className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-[14px] bg-transparent transition-colors" />
+                <label htmlFor="name" className="block text-sm text-dark/80 mb-2">{L('الاسم الكامل', 'Nom complet')} *</label>
+                <input id="name" maxLength={255} autoComplete="name" required value={form.name} onChange={e => setForm(f => ({...f, name: e.target.value}))}
+                  className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-base bg-transparent transition-colors" />
               </div>
               <div>
-                <label className="block text-[11px] text-dark/50 uppercase tracking-wider mb-2">{L('رقم الهاتف', 'Téléphone')} *</label>
-                <input required type="tel" value={form.phone} onChange={e => setForm(f => ({...f, phone: e.target.value}))}
-                  className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-[14px] bg-transparent transition-colors" />
+                <label htmlFor="phone" className="block text-sm text-dark/80 mb-2">{L('رقم الهاتف', 'Téléphone')} *</label>
+                <input id="phone" maxLength={50} autoComplete="tel" dir="ltr" required type="tel" value={form.phone} onChange={e => setForm(f => ({...f, phone: e.target.value}))}
+                  className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-base bg-transparent transition-colors" />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] text-dark/50 uppercase tracking-wider mb-2">{L('الولاية', 'Wilaya')} *</label>
-              <select required value={form.wilaya} onChange={e => setForm(f => ({...f, wilaya: e.target.value}))}
-                className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-[14px] bg-transparent transition-colors">
+              <label htmlFor="wilaya" className="block text-sm text-dark/80 mb-2">{L('الولاية', 'Wilaya')} *</label>
+              <select id="wilaya" required value={form.wilaya} onChange={e => setForm(f => ({...f, wilaya: e.target.value}))}
+                className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-base bg-transparent transition-colors">
                 <option value="">{L('اختر الولاية', 'Choisir la wilaya')}</option>
                 {WILAYAS.map(w => <option key={w} value={w}>{w}</option>)}
               </select>
@@ -87,13 +87,14 @@ export default function DevisPage() {
                 {L('تفاصيل الطلب', 'Détails de la demande')}
               </h2>
 
-              <div className="mb-5">
-                <label className="block text-[11px] text-dark/50 uppercase tracking-wider mb-3">{L('نوع الأثاث', 'Type de mobilier')} *</label>
+              <fieldset className="mb-5">
+                <legend className="block text-sm text-dark/80 mb-3">{L('نوع الأثاث', 'Type de mobilier')} *</legend>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {(locale === 'ar' ? TYPES_AR : TYPES_FR).map((t, i) => (
+                  {(locale === 'ar' ? TYPES_AR : TYPES_FR).map(t => (
                     <button
                       key={t}
                       type="button"
+                      aria-pressed={form.type === t}
                       onClick={() => setForm(f => ({...f, type: t}))}
                       className={`py-2.5 px-3 text-[13px] border transition-all ${
                         form.type === t ? 'bg-[#008E47] text-white border-[#008E47]' : 'border-[#EDE8D0] text-dark/60 hover:border-[#008E47]'
@@ -103,27 +104,28 @@ export default function DevisPage() {
                     </button>
                   ))}
                 </div>
-              </div>
+              </fieldset>
 
               <div className="mb-5">
-                <label className="block text-[11px] text-dark/50 uppercase tracking-wider mb-2">
+                <label htmlFor="dimensions" className="block text-sm text-dark/80 mb-2">
                   {L('الأبعاد التقريبية (اختياري)', 'Dimensions approximatives (optionnel)')}
                 </label>
-                <input value={form.dimensions} onChange={e => setForm(f => ({...f, dimensions: e.target.value}))}
+                <input id="dimensions" value={form.dimensions} onChange={e => setForm(f => ({...f, dimensions: e.target.value}))}
                   placeholder={L('مثال: 200×90 سم', 'Ex: 200×90 cm')}
-                  className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-[14px] bg-transparent transition-colors placeholder:text-dark/20" />
+                  className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-base bg-transparent transition-colors placeholder:text-dark/20" />
               </div>
 
               <div>
-                <label className="block text-[11px] text-dark/50 uppercase tracking-wider mb-2">
+                <label htmlFor="message" className="block text-sm text-dark/80 mb-2">
                   {L('تفاصيل إضافية', 'Détails supplémentaires')}
                 </label>
-                <textarea rows={4} value={form.message} onChange={e => setForm(f => ({...f, message: e.target.value}))}
+                <textarea id="message" rows={4} value={form.message} onChange={e => setForm(f => ({...f, message: e.target.value}))}
                   placeholder={L('أوصف ما تريد بالتفصيل...', 'Décrivez votre projet en détail...')}
-                  className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-[14px] bg-transparent transition-colors resize-none placeholder:text-dark/20" />
+                  className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-base bg-transparent transition-colors resize-none placeholder:text-dark/20" />
               </div>
             </div>
 
+            {error && <p role="alert" className="text-sm font-medium text-red-800">{error}</p>}
             <button type="submit" disabled={sending}
               className="w-full bg-[#008E47] text-white py-4 text-[14px] font-medium tracking-wide hover:bg-[#006B35] transition-all disabled:opacity-50 mt-4">
               {sending ? '...' : L('إرسال الطلب', 'Envoyer la demande')}

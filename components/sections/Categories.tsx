@@ -20,7 +20,7 @@ const CATS = [
   },
   {
     key: 'decoration',
-    href: '/catalogue?cat=decoration',
+    href: '/catalogue?cat=decorations',
     img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&auto=format&fit=crop',
   },
 ];
