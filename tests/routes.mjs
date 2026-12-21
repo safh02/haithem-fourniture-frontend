@@ -1,7 +1,7 @@
 // Exercise the built Next.js server without submitting requests or relying on inventory.
 import assert from 'node:assert/strict';
 
-const base = 'http://127.0.0.1:3100';
+const base = 'http://localhost:3100';
 for (const [path, lang, dir] of [
   ['/', 'ar', 'rtl'],
   ['/', 'fr', 'ltr'],
