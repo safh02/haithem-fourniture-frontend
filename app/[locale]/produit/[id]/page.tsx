@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { use, useState, useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { categories, getProduct, priceDA } from '@/lib/storefront.mjs';
@@ -18,8 +18,9 @@ interface Product {
   category_slug: string;
 }
 
-export default function ProductPage({ params }: { params: { id: string; locale: string } }) {
-  return <ProductDetails key={params.id} id={params.id} />;
+export default function ProductPage({ params }: { params: Promise<{ id: string; locale: string }> }) {
+  const { id } = use(params);
+  return <ProductDetails key={id} id={id} />;
 }
 
 function ProductDetails({ id }: { id: string }) {
