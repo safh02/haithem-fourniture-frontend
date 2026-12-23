@@ -1,27 +1,28 @@
 'use client';
 import { useTranslations, useLocale } from 'next-intl';
 import Link from 'next/link';
+import ArrowCircle from '@/components/ui/ArrowCircle';
 
 const CATS = [
   {
     key: 'sofas',
     href: '/catalogue?cat=canapes',
-    img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&auto=format&fit=crop',
+    img: '/images/categories/canapes.webp',
   },
   {
     key: 'tables',
     href: '/catalogue?cat=tables',
-    img: 'https://images.unsplash.com/photo-1549187774-b4e9b0445b41?w=800&auto=format&fit=crop',
+    img: '/images/categories/tables.webp',
   },
   {
     key: 'chandeliers',
     href: '/catalogue?cat=lustres',
-    img: 'https://images.unsplash.com/photo-1565814636199-ae8133055c1c?w=800&auto=format&fit=crop',
+    img: '/images/categories/luminaires.webp',
   },
   {
     key: 'decoration',
     href: '/catalogue?cat=decoration',
-    img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&auto=format&fit=crop',
+    img: '/images/categories/decoration.webp',
   },
 ];
 
@@ -30,36 +31,36 @@ export default function Categories() {
   const locale = useLocale();
 
   return (
-    <section className="py-24 bg-[#EDE8D0]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 xl:px-24">
+    <section className="section bg-white">
+      <div className="container-page">
         {/* Header */}
-        <div className="text-center mb-14">
-          <p className="text-[#008E47] text-[11px] tracking-[0.3em] uppercase font-medium mb-3">{t('subtitle')}</p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-dark">{t('title')}</h2>
-          <div className="w-16 h-px bg-[#C9A84C] mx-auto mt-6" />
+        <div className="mb-10 lg:mb-14 max-w-text">
+          <p className="eyebrow text-grey-700 mb-3">{t('subtitle')}</p>
+          <h2 className="h2">{t('title')}</h2>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Carousel on mobile, 4-up grid on desktop */}
+        <div className="scroller scroll-px-[var(--layout-inline-space)] lg:scroll-px-0 -mx-[var(--layout-inline-space)] px-[var(--layout-inline-space)] flex gap-4 overflow-x-auto lg:mx-0 lg:px-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
           {CATS.map((cat) => (
             <Link
               key={cat.key}
               href={`/${locale}${cat.href}`}
-              className="group relative overflow-hidden aspect-[3/4] bg-dark"
+              className="group flex-shrink-0 w-[72%] sm:w-[45%] lg:w-auto"
             >
-              {/* Image */}
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                style={{ backgroundImage: `url('${cat.img}')` }}
-              />
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/80 via-[#1A1A1A]/20 to-transparent" />
-              {/* Gold accent */}
-              <div className="absolute bottom-0 left-0 right-0 h-px bg-[#C9A84C] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
-              {/* Text */}
-              <div className="absolute bottom-0 left-0 right-0 p-5">
-                <h3 className="font-display text-white text-xl font-bold">{t(cat.key as any)}</h3>
-                <p className="text-white/60 text-[12px] mt-1">{t(`${cat.key}_desc` as any)}</p>
+              {/* Image tile */}
+              <div className="relative overflow-hidden aspect-square bg-grey-50 rounded-sm">
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-smooth group-hover:scale-[1.04]"
+                  style={{ backgroundImage: `url('${cat.img}')` }}
+                />
+              </div>
+              {/* Label */}
+              <div className="pt-4 flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="h6"><span className="link-underline">{t(cat.key as any)}</span></h3>
+                  <p className="text-grey-500 text-[14px] mt-1.5">{t(`${cat.key}_desc` as any)}</p>
+                </div>
+                <ArrowCircle className="mt-0.5 text-grey-400 group-hover:text-ink transition-colors" />
               </div>
             </Link>
           ))}

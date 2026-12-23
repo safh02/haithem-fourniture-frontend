@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useLocale } from 'next-intl';
+import ArrowCircle from '@/components/ui/ArrowCircle';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://haithem-fourniture-backend-production.up.railway.app';
 
@@ -33,70 +34,71 @@ export default function DevisPage() {
   const WILAYAS = ['أدرار','الشلف','الأغواط','أم البواقي','باتنة','بجاية','بسكرة','بشار','البليدة','البويرة','تمنراست','تبسة','تلمسان','تيارت','تيزي وزو','الجزائر','الجلفة','جيجل','سطيف','سعيدة','سكيكدة','سيدي بلعباس','عنابة','قالمة','قسنطينة','المدية','مستغانم','المسيلة','معسكر','ورقلة','وهران','البيض','إليزي','برج بوعريريج','بومرداس','الطارف','تندوف','تيسمسيلت','الوادي','خنشلة','سوق أهراس','تيبازة','ميلة','عين الدفلى','النعامة','عين تموشنت','غرداية','غليزان','المغير','المنيعة','أولاد جلال','برج باجي مختار','بني عباس','تيميمون','تقرت','جانت','عين صالح'];
 
   return (
-    <div className="min-h-screen bg-[#EDE8D0] pt-16">
-      <div className="bg-[#1A1A1A] py-16 text-center px-4">
-        <p className="text-[#C9A84C] text-[11px] tracking-[0.3em] uppercase font-medium mb-3">
+    <div className="min-h-screen bg-white pt-header">
+      <header className="container-page pt-12 lg:pt-20 pb-12 lg:pb-16 border-b border-grey-100">
+        <p className="eyebrow text-grey-700 mb-4">
           {L('مجاني وبدون التزام', 'Gratuit et sans engagement')}
         </p>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">
+        <h1 className="h1 max-w-text">
           {L('اطلب عرض سعر', 'Demander un devis')}
         </h1>
-      </div>
+      </header>
 
-      <div className="max-w-2xl mx-auto px-4 sm:px-8 py-16">
+      <div className="container-page py-16 lg:py-24"><div className="max-w-[760px] mx-auto">
         {sent ? (
-          <div className="bg-[#008E47]/10 border border-[#008E47]/30 p-10 text-center">
-            <svg className="w-14 h-14 text-[#008E47] mx-auto mb-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <h2 className="font-display text-2xl font-bold text-dark mb-3">
+          <div className="bg-grey-50 rounded-sm p-10 lg:p-14 text-center">
+            <svg className="w-14 h-14 text-ink mx-auto mb-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <h2 className="h3 mb-4">
               {L('تم إرسال طلبك!', 'Demande envoyée !')}
             </h2>
-            <p className="text-dark/60 text-[15px]">
+            <p className="text-grey-700 text-[16px]">
               {L('سنتواصل معك خلال 24 ساعة بعرض سعر مفصل.', 'Nous vous contacterons dans les 24h avec un devis détaillé.')}
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6 bg-white p-8 shadow-sm">
-            <h2 className="font-display text-xl font-bold text-dark mb-6">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <h2 className="h4 mb-8">
               {L('معلوماتك الشخصية', 'Vos informations')}
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className="block text-[11px] text-dark/50 uppercase tracking-wider mb-2">{L('الاسم الكامل', 'Nom complet')} *</label>
+                <label className="field-label">{L('الاسم الكامل', 'Nom complet')} *</label>
                 <input required value={form.name} onChange={e => setForm(f => ({...f, name: e.target.value}))}
-                  className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-[14px] bg-transparent transition-colors" />
+                  className="field" />
               </div>
               <div>
-                <label className="block text-[11px] text-dark/50 uppercase tracking-wider mb-2">{L('رقم الهاتف', 'Téléphone')} *</label>
+                <label className="field-label">{L('رقم الهاتف', 'Téléphone')} *</label>
                 <input required type="tel" value={form.phone} onChange={e => setForm(f => ({...f, phone: e.target.value}))}
-                  className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-[14px] bg-transparent transition-colors" />
+                  className="field" />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] text-dark/50 uppercase tracking-wider mb-2">{L('الولاية', 'Wilaya')} *</label>
+              <label className="field-label">{L('الولاية', 'Wilaya')} *</label>
               <select required value={form.wilaya} onChange={e => setForm(f => ({...f, wilaya: e.target.value}))}
-                className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-[14px] bg-transparent transition-colors">
+                className="field appearance-none bg-[length:12px] bg-no-repeat bg-[position:right_14px_center] rtl:bg-[position:left_14px_center] pe-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231D1D1B' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E\")" }}>
                 <option value="">{L('اختر الولاية', 'Choisir la wilaya')}</option>
                 {WILAYAS.map(w => <option key={w} value={w}>{w}</option>)}
               </select>
             </div>
 
-            <div className="pt-4 border-t border-[#EDE8D0]">
-              <h2 className="font-display text-xl font-bold text-dark mb-6">
+            <div className="pt-10 mt-4 border-t border-grey-100">
+              <h2 className="h4 mb-8">
                 {L('تفاصيل الطلب', 'Détails de la demande')}
               </h2>
 
               <div className="mb-5">
-                <label className="block text-[11px] text-dark/50 uppercase tracking-wider mb-3">{L('نوع الأثاث', 'Type de mobilier')} *</label>
+                <label className="field-label !mb-3">{L('نوع الأثاث', 'Type de mobilier')} *</label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {(locale === 'ar' ? TYPES_AR : TYPES_FR).map((t, i) => (
                     <button
                       key={t}
                       type="button"
                       onClick={() => setForm(f => ({...f, type: t}))}
-                      className={`py-2.5 px-3 text-[13px] border transition-all ${
-                        form.type === t ? 'bg-[#008E47] text-white border-[#008E47]' : 'border-[#EDE8D0] text-dark/60 hover:border-[#008E47]'
+                      aria-pressed={form.type === t}
+                      className={`py-3 px-3 text-[14px] rounded-sm border transition-colors duration-150 ${
+                        form.type === t ? 'bg-ink text-white border-ink' : 'border-grey-300 text-ink hover:border-ink'
                       }`}
                     >
                       {t}
@@ -106,31 +108,32 @@ export default function DevisPage() {
               </div>
 
               <div className="mb-5">
-                <label className="block text-[11px] text-dark/50 uppercase tracking-wider mb-2">
+                <label className="field-label">
                   {L('الأبعاد التقريبية (اختياري)', 'Dimensions approximatives (optionnel)')}
                 </label>
                 <input value={form.dimensions} onChange={e => setForm(f => ({...f, dimensions: e.target.value}))}
                   placeholder={L('مثال: 200×90 سم', 'Ex: 200×90 cm')}
-                  className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-[14px] bg-transparent transition-colors placeholder:text-dark/20" />
+                  className="field" />
               </div>
 
               <div>
-                <label className="block text-[11px] text-dark/50 uppercase tracking-wider mb-2">
+                <label className="field-label">
                   {L('تفاصيل إضافية', 'Détails supplémentaires')}
                 </label>
                 <textarea rows={4} value={form.message} onChange={e => setForm(f => ({...f, message: e.target.value}))}
                   placeholder={L('أوصف ما تريد بالتفصيل...', 'Décrivez votre projet en détail...')}
-                  className="w-full border-b border-[#EDE8D0] focus:border-[#008E47] outline-none py-2 text-[14px] bg-transparent transition-colors resize-none placeholder:text-dark/20" />
+                  className="field resize-none" />
               </div>
             </div>
 
             <button type="submit" disabled={sending}
-              className="w-full bg-[#008E47] text-white py-4 text-[14px] font-medium tracking-wide hover:bg-[#006B35] transition-all disabled:opacity-50 mt-4">
+              className="btn-primary w-full !py-4 mt-4">
               {sending ? '...' : L('إرسال الطلب', 'Envoyer la demande')}
+              {!sending && <ArrowCircle />}
             </button>
           </form>
         )}
-      </div>
+      </div></div>
     </div>
   );
 }
