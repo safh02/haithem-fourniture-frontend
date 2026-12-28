@@ -1,8 +1,8 @@
 [
   {
     "key": "home",
-    "title_fr": "L’élégance prend vie.",
-    "title_ar": "الأناقة تنبض بالحياة.",
+    "title_fr": "L’élégance taillée pour vous",
+    "title_ar": "الأناقة على مقاسك",
     "active": true,
     "illustrative": true,
     "image_url": "/images/showroom/home.webp",
@@ -10,12 +10,12 @@
     "hotspots": [
       {
         "id": "home-1",
-        "x": 28,
-        "y": 62,
-        "mobile_x": 31,
-        "mobile_y": 73,
-        "label_fr": "Tables sur mesure",
-        "label_ar": "طاولات حسب الطلب",
+        "x": 34,
+        "y": 65,
+        "mobile_x": 27,
+        "mobile_y": 61,
+        "label_fr": "Table sur mesure",
+        "label_ar": "طاولة حسب الطلب",
         "target": {
           "kind": "category",
           "category": "tables"
@@ -23,12 +23,12 @@
       },
       {
         "id": "home-2",
-        "x": 73,
-        "y": 57,
-        "mobile_x": 52,
-        "mobile_y": 47,
-        "label_fr": "Salons personnalisables",
-        "label_ar": "صالونات حسب الطلب",
+        "x": 79,
+        "y": 53,
+        "mobile_x": 76,
+        "mobile_y": 49,
+        "label_fr": "Salon sur mesure",
+        "label_ar": "صالون حسب الطلب",
         "target": {
           "kind": "category",
           "category": "canapes"
@@ -36,9 +36,9 @@
       },
       {
         "id": "home-3",
-        "x": 37,
-        "y": 14,
-        "mobile_x": 50,
+        "x": 33,
+        "y": 17,
+        "mobile_x": 79,
         "mobile_y": 17,
         "label_fr": "Lustres & luminaires",
         "label_ar": "ثريات وإضاءة",
@@ -49,12 +49,12 @@
       },
       {
         "id": "home-4",
-        "x": 74,
-        "y": 70,
-        "mobile_x": 83,
-        "mobile_y": 57,
-        "label_fr": "Objets de décoration",
-        "label_ar": "قطع ديكور",
+        "x": 83,
+        "y": 68,
+        "mobile_x": 75,
+        "mobile_y": 63,
+        "label_fr": "Décoration & tables basses",
+        "label_ar": "ديكور وطاولات منخفضة",
         "target": {
           "kind": "category",
           "category": "decoration"

@@ -1,0 +1,5 @@
+import Link from 'next/link';
+export default function Page({params:{locale}}:{params:{locale:string}}){
+const ar=locale==='ar';
+return <section className="hf-editorial min-h-screen pt-header"><div className="container-page py-12 lg:py-20"><div className="max-w-3xl mb-10 lg:mb-16"><h1>{ar?'من أعمالنا':'Nos réalisations'}</h1><p className="mt-5 text-lg text-grey-700">{ar?'اكتشف مجموعة من طاولاتنا المصنوعة حسب الطلب.':'Découvrez nos tables et leurs finitions à travers une sélection de nos réalisations.'}</p></div><div className="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-7">{[1,2,3,4,5].map((n,i)=><figure key={n} className={'hf-list-card overflow-hidden '+(i===0?'col-span-2 aspect-[1.55]':'aspect-[4/5]')}><img className="w-full h-full object-cover" src={'/images/realisations/realisation-'+n+'.webp'} alt={ar?'صورة طاولة من أعمالنا':'Table réalisée par Haithem Fourniture'} loading={i===0?'eager':'lazy'}/></figure>)}</div><Link className="btn-primary mt-10" href={`/${locale}/studio-design?cat=tables`}>{ar?'صمم طاولتك':'Créer ma table sur mesure'} →</Link></div></section>
+}
