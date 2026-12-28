@@ -4,7 +4,7 @@ import Link from 'next/link';
 import {useLocale} from 'next-intl';
 import defaults from './defaults.json';
 export const categories=[{key:'tables',fr:'Tables',ar:'طاولات',navFr:'Salle à manger',navAr:'غرفة الطعام'},{key:'canapes',fr:'Salons',ar:'صالونات',navFr:'Salon',navAr:'صالون'},{key:'lustres',fr:'Lustres',ar:'ثريات',navFr:'Lustres',navAr:'ثريات'},{key:'decoration',fr:'Décoration',ar:'ديكور',navFr:'Décoration',navAr:'ديكور'}];
-type Hotspot={id:string;x:number;y:number;mobile_x:number;mobile_y:number;label_fr:string;label_ar:string;target:{kind:string;category:string;product_id?:number}};
+type Hotspot={id:string;x:number;y:number;mobile_x:number;mobile_y:number;label_fr:string;label_ar:string;target:{kind:string;category:string;product_id?:number;studio_type?:string}};
 type SceneData={key:string;title_fr:string;title_ar:string;active:boolean;illustrative:boolean;image_url:string;mobile_url:string|null;hotspots:Hotspot[]};
 type Size={w:number;h:number;iw:number;ih:number;src:string;anchorX:number;anchorY:number};
 function clamp(n:number,min:number,max:number){return Math.max(min,Math.min(max,n))}
@@ -14,7 +14,7 @@ export default function Scene({sceneKey,home=false}:{sceneKey:string;home?:boole
  const frame=useRef<HTMLDivElement>(null),image=useRef<HTMLImageElement>(null);
  const s=scenes.find(s=>s.key===sceneKey);
  const selected=s?.hotspots.find(h=>h.id===selectedId)||null;
- useEffect(()=>{const m=window.matchMedia('(max-width:767px)');const update=()=>setMobile(m.matches);update();m.addEventListener('change',update);const c=new AbortController();fetch('/api/storefront/showroom/public/scenes',{signal:c.signal}).then(r=>r.ok?r.json():null).then(d=>{if(Array.isArray(d)&&d.every(s=>typeof s.key==='string'&&Array.isArray(s.hotspots))){setScenes(d);if(home)setSelectedId(v=>v&&d.find(s=>s.key===sceneKey)?.hotspots.some((h:Hotspot)=>h.id===v)?v:d.find(s=>s.key===sceneKey)?.hotspots[0]?.id||null)}}).catch(()=>{});return()=>{m.removeEventListener('change',update);c.abort()}},[home,sceneKey]);
+ useEffect(()=>{const m=window.matchMedia('(max-width:767px), (orientation:portrait)');const update=()=>setMobile(m.matches);update();m.addEventListener('change',update);const c=new AbortController();fetch('/api/storefront/showroom/public/scenes',{signal:c.signal}).then(r=>r.ok?r.json():null).then(d=>{if(Array.isArray(d)&&d.every(s=>typeof s.key==='string'&&Array.isArray(s.hotspots))){setScenes(d);if(home)setSelectedId(v=>v&&d.find(s=>s.key===sceneKey)?.hotspots.some((h:Hotspot)=>h.id===v)?v:d.find(s=>s.key===sceneKey)?.hotspots[0]?.id||null)}}).catch(()=>{});return()=>{m.removeEventListener('change',update);c.abort()}},[home,sceneKey]);
  const portrait=mobile&&!!s?.mobile_url,src=portrait?s!.mobile_url!:s?.image_url||'';
  function measure(){
    const f=frame.current,i=image.current;
@@ -38,8 +38,9 @@ export default function Scene({sceneKey,home=false}:{sceneKey:string;home?:boole
    return {left,top,visible};
  }
  if(!s?.active)return home?<div className="pt-header container-page py-16"><h1 className="h1">Haithem Fourniture</h1><Link className="btn-primary mt-6" href={`/${locale}/catalogue`}>{L('Voir le catalogue','الكتالوج')}</Link></div>:null;
- const title=L(s.title_fr,s.title_ar),t=selected?.target,custom=t&&['tables','canapes'].includes(t.category),category=t?.category||sceneKey,activeCategory=home?(t?.category||'tables'):sceneKey;
- const href=t?.kind==='product'&&t.product_id?`/${locale}/produit/${t.product_id}`:custom?`/${locale}/studio-design?cat=${category}`:`/${locale}/catalogue?cat=${category}${category===sceneKey?'#collection':''}`;
+ const title=L(s.title_fr,s.title_ar),t=selected?.target,custom=t&&['tables','canapes'].includes(t.category),category=t?.category||sceneKey,activeCategory=home?(t?.studio_type==='coffee_tables'?'tables-basses':t?.category||'tables'):sceneKey;
+ const studioCategory=t?.category==='tables'&&t.studio_type==='coffee_tables'?'tables-basses':category;
+ const href=t?.kind==='product'&&t.product_id?`/${locale}/produit/${t.product_id}`:custom?`/${locale}/studio-design?cat=${studioCategory}`:`/${locale}/catalogue?cat=${category}${category===sceneKey?'#collection':''}`;
  const point=selected?pos(selected):{left:50,top:50,visible:false},cardWidth=Math.min(350,Math.max(270,size.w*.265)),cardLeft=size.w?clamp(point.left/100*size.w-cardWidth*.28,16,size.w-cardWidth-16):undefined;
  const visibleCategories=categories.filter(c=>scenes.find(v=>v.key===c.key)?.active!==false);
  return <section className={`hf-showroom ${home?'hf-home':'hf-universe'} ${sceneKey==='lustres'?'hf-lustres':''}`}>

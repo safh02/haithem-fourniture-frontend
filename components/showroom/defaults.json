@@ -53,8 +53,22 @@
         "y": 68,
         "mobile_x": 75,
         "mobile_y": 63,
-        "label_fr": "Décoration & tables basses",
-        "label_ar": "ديكور وطاولات منخفضة",
+        "label_fr": "Tables basses sur mesure",
+        "label_ar": "طاولات قهوة حسب الطلب",
+        "target": {
+          "kind": "category",
+          "category": "tables",
+          "studio_type": "coffee_tables"
+        }
+      },
+      {
+        "id": "home-5",
+        "x": 15,
+        "y": 47.4,
+        "mobile_x": 16.9,
+        "mobile_y": 47.9,
+        "label_fr": "Objets de décoration",
+        "label_ar": "قطع ديكور",
         "target": {
           "kind": "category",
           "category": "decoration"
