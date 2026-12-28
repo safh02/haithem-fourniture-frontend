@@ -11,32 +11,32 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: '#1D1D1B',
-        dark: '#1D1D1B',
+        ink: '#211F1A',
+        dark: '#211F1A',
         grey: {
-          50: '#F4F4F4',
-          100: '#EBEBEB',
-          200: '#CCCCCC',
-          300: '#B5B5B5',
-          400: '#949494',
-          500: '#767676',
-          600: '#676767',
-          700: '#545454',
+          50: '#F1EBE1',
+          100: '#E9E2D7',
+          200: '#DFD6C9',
+          300: '#CBBFAE',
+          400: '#A59887',
+          500: '#7C6D5E',
+          600: '#6E5E4E',
+          700: '#594A3B',
           800: '#3F3F3F',
           900: '#2E2E2E',
         },
         forest: {
           100: '#EBF5EC',
           400: '#788D81',
-          DEFAULT: '#283833',
-          500: '#283833',
+          DEFAULT: '#19372B',
+          500: '#19372B',
           800: '#122B28',
         },
         sand: {
           100: '#FAF8EE',
           400: '#C8C0A3',
-          DEFAULT: '#A79C7A',
-          500: '#A79C7A',
+          DEFAULT: '#B49370',
+          500: '#B49370',
           800: '#5F4C27',
         },
         sale: '#D02828',
@@ -92,3 +92,4 @@ const config: Config = {
   plugins: [],
 }
 export default config
+

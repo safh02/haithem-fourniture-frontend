@@ -11,18 +11,21 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
+    setError('');
     try {
-      await fetch(`${API}/api/quotes`, {
+      const response = await fetch('/api/storefront/public/quotes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, locale }),
+        body: JSON.stringify({ customer_name:form.name, email:form.email, phone:form.phone, message:form.message }),
       });
+      if (!response.ok) throw new Error(response.status===403 ? (locale==='ar'?'وضع المعاينة: لا يتم الإرسال.':'Mode aperçu : aucun envoi réel.') : (locale==='ar'?'تعذر الإرسال.':'Envoi impossible. Réessayez.'));
       setSent(true);
-    } catch { }
+    } catch (e) { setError(e instanceof Error ? e.message : 'Envoi impossible.'); }
     setSending(false);
   };
 
@@ -47,10 +50,7 @@ export default function ContactPage() {
                 <svg className="w-5 h-5 text-ink flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <span>{t('hours')}</span>
               </div>
-              <div className="flex gap-3">
-                <svg className="w-5 h-5 text-ink flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                <span className="text-ink font-medium" dir="ltr">TODO: +213 XXX XXX XXX</span>
-              </div>
+
             </div>
           </div>
 
@@ -85,7 +85,8 @@ export default function ContactPage() {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6 hf-form-surface">
+            {error&&<p role="alert" className="text-red-700 text-sm">{error}</p>}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label className="field-label">{t('form_name')} *</label>
@@ -131,3 +132,4 @@ export default function ContactPage() {
     </div>
   );
 }
+

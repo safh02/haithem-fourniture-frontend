@@ -34,10 +34,10 @@ export default function AboutPage() {
                 : 'Nous servons nos clients depuis notre showroom à El-Eulma — Sétif, avec livraison et installation dans toutes les wilayas d\'Algérie.'}
             </p>
           </div>
-          <div className="lg:col-span-7 aspect-[4/3] overflow-hidden bg-grey-50 rounded-sm">
+          <div className="lg:col-span-7 aspect-[4/3] overflow-hidden bg-grey-50 rounded-xl">
             <img
-              src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&auto=format&fit=crop"
-              alt="Haithem Fourniture showroom"
+              src="/images/showroom/home.webp"
+              alt={locale==="ar"?"تصميم داخلي توضيحي":"Mise en scène illustrative de mobilier"}
               className="w-full h-full object-cover"
             />
           </div>
@@ -79,3 +79,4 @@ export default function AboutPage() {
     </div>
   );
 }
+

@@ -1,12 +1,15 @@
 'use client';
 import { useLocale } from 'next-intl';
+import { usePathname } from 'next/navigation';
 
-const WHATSAPP_NUMBER = '+213XXXXXXXXX'; // TODO: replace with real number
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '';
 const WHATSAPP_MSG_AR = 'مرحبا، أريد الاستفسار عن الأثاث';
 const WHATSAPP_MSG_FR = 'Bonjour, je voudrais des informations sur le mobilier';
 
 export default function WhatsAppButton() {
   const locale = useLocale();
+  const path = usePathname();
+  if (!/^\+?\d{8,15}$/.test(WHATSAPP_NUMBER) || path==='/' || path===`/${locale}`) return null;
   const msg = locale === 'ar' ? WHATSAPP_MSG_AR : WHATSAPP_MSG_FR;
   const href = `https://wa.me/${WHATSAPP_NUMBER.replace(/\+/g, '')}?text=${encodeURIComponent(msg)}`;
 
@@ -25,3 +28,4 @@ export default function WhatsAppButton() {
     </a>
   );
 }
+

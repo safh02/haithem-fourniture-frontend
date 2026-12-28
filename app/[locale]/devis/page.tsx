@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useLocale } from 'next-intl';
 import ArrowCircle from '@/components/ui/ArrowCircle';
 
@@ -10,20 +10,24 @@ export default function DevisPage() {
   const [form, setForm] = useState({
     name: '', phone: '', email: '', wilaya: '', type: '', dimensions: '', budget: '', message: ''
   });
+  useEffect(()=>{const q=new URLSearchParams(window.location.search),selection=q.get('selection'),product=q.get('product');if(selection||product)setForm(f=>({...f,message:selection||('Modèle #'+product)}))},[]);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
+    setError('');
     try {
-      await fetch(`${API}/api/quotes`, {
+      const response = await fetch('/api/storefront/public/quotes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, locale }),
+        body: JSON.stringify({ customer_name:form.name, email:form.email, phone:form.phone, message:[form.message,form.type,form.dimensions,form.budget,form.wilaya].filter(Boolean).join(' | ') }),
       });
+      if (!response.ok) throw new Error(response.status===403 ? (locale==='ar'?'وضع المعاينة: لا يتم الإرسال.':'Mode aperçu : aucun envoi réel.') : (locale==='ar'?'تعذر الإرسال.':'Envoi impossible. Réessayez.'));
       setSent(true);
-    } catch {}
+    } catch (e) { setError(e instanceof Error ? e.message : 'Envoi impossible.'); }
     setSending(false);
   };
 
@@ -56,7 +60,8 @@ export default function DevisPage() {
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6 hf-form-surface">
+            {error&&<p role="alert" className="text-red-700 text-sm">{error}</p>}
             <h2 className="h4 mb-8">
               {L('معلوماتك الشخصية', 'Vos informations')}
             </h2>
@@ -137,3 +142,4 @@ export default function DevisPage() {
     </div>
   );
 }
+
