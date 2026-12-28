@@ -439,3 +439,14 @@ html[lang=ar] .hf-scene-heading>h1{font-family:var(--font-arabic-serif),serif;fo
  .hf-room-nav a:not(:first-child):before{display:block;position:absolute;transform:none;margin:0;inset-inline-start:-6px;color:#5d4a38;font-size:14px}
 }
 @media(max-width:767px){.hf-title-line{display:inline}}
+
+/* Keep the ceiling and the light fixtures in view rather than cropping them
+   away at wide aspect ratios. Hotspots use this same optical anchor. */
+@media(min-width:768px){
+ .hf-home .hf-room{object-position:50% 25%}
+ .hf-lustres .hf-room{object-position:50% 0%}
+}
+@media(max-width:767px){
+ .hf-lustres .hf-scene-heading{top:auto;bottom:14%;max-width:80%}
+ .hf-lustres .hf-shade{background:linear-gradient(0deg,#251b1466,transparent 50%)}
+}

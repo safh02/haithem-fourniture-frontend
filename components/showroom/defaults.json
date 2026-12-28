@@ -36,10 +36,10 @@
       },
       {
         "id": "home-3",
-        "x": 33,
-        "y": 17,
-        "mobile_x": 79,
-        "mobile_y": 17,
+        "x": 32.0,
+        "y": 17.3,
+        "mobile_x": 77.2,
+        "mobile_y": 17.4,
         "label_fr": "Lustres & luminaires",
         "label_ar": "ثريات وإضاءة",
         "target": {
