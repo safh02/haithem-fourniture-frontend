@@ -11,18 +11,21 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
+    setError('');
     try {
-      await fetch(`${API}/api/quotes`, {
+      const response = await fetch('/api/storefront/public/quotes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, locale }),
+        body: JSON.stringify({ customer_name:form.name, email:form.email, phone:form.phone, message:form.message }),
       });
+      if (!response.ok) throw new Error(response.status===403 ? (locale==='ar'?'وضع المعاينة: لا يتم الإرسال.':'Mode aperçu : aucun envoi réel.') : (locale==='ar'?'تعذر الإرسال.':'Envoi impossible. Réessayez.'));
       setSent(true);
-    } catch { }
+    } catch (e) { setError(e instanceof Error ? e.message : 'Envoi impossible.'); }
     setSending(false);
   };
 
@@ -86,6 +89,7 @@ export default function ContactPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
+            {error&&<p role="alert" className="text-red-700 text-sm">{error}</p>}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label className="field-label">{t('form_name')} *</label>
@@ -131,3 +135,4 @@ export default function ContactPage() {
     </div>
   );
 }
+

@@ -12,18 +12,21 @@ export default function DevisPage() {
   });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
+    setError('');
     try {
-      await fetch(`${API}/api/quotes`, {
+      const response = await fetch('/api/storefront/public/quotes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, locale }),
+        body: JSON.stringify({ customer_name:form.name, email:form.email, phone:form.phone, message:[form.message,form.type,form.dimensions,form.budget,form.wilaya].filter(Boolean).join(' | ') }),
       });
+      if (!response.ok) throw new Error(response.status===403 ? (locale==='ar'?'وضع المعاينة: لا يتم الإرسال.':'Mode aperçu : aucun envoi réel.') : (locale==='ar'?'تعذر الإرسال.':'Envoi impossible. Réessayez.'));
       setSent(true);
-    } catch {}
+    } catch (e) { setError(e instanceof Error ? e.message : 'Envoi impossible.'); }
     setSending(false);
   };
 
@@ -57,6 +60,7 @@ export default function DevisPage() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6">
+            {error&&<p role="alert" className="text-red-700 text-sm">{error}</p>}
             <h2 className="h4 mb-8">
               {L('معلوماتك الشخصية', 'Vos informations')}
             </h2>
@@ -137,3 +141,4 @@ export default function DevisPage() {
     </div>
   );
 }
+

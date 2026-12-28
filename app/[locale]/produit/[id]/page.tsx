@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useLocale } from 'next-intl';
 import Link from 'next/link';
+import {StudioLink} from '@/components/studio/Configurator';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://haithem-fourniture-backend-production.up.railway.app';
 
@@ -25,8 +26,8 @@ export default function ProductPage({ params }: { params: { id: string; locale: 
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${API}/api/products/${params.id}`)
-      .then(r => r.json())
+    fetch(`/api/storefront/public/products/${params.id}`)
+      .then(r => r.ok ? r.json() : null)
       .then(d => { setProduct(d); setLoading(false); })
       .catch(() => setLoading(false));
   }, [params.id]);
@@ -123,6 +124,7 @@ export default function ProductPage({ params }: { params: { id: string; locale: 
 
             {/* CTAs */}
             <div className="flex flex-col gap-3">
+              <StudioLink id={product.id}/>
               <a
                 href={waHref}
                 target="_blank"
@@ -161,3 +163,4 @@ export default function ProductPage({ params }: { params: { id: string; locale: 
     </div>
   );
 }
+

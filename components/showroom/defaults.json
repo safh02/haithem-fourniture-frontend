@@ -1,0 +1,239 @@
+[
+  {
+    "key": "home",
+    "title_fr": "L’élégance prend vie.",
+    "title_ar": "الأناقة تنبض بالحياة.",
+    "active": true,
+    "illustrative": true,
+    "image_url": "/images/showroom/home.webp",
+    "mobile_url": "/images/showroom/home-mobile.webp",
+    "hotspots": [
+      {
+        "id": "home-1",
+        "x": 28,
+        "y": 62,
+        "mobile_x": 31,
+        "mobile_y": 73,
+        "label_fr": "Tables sur mesure",
+        "label_ar": "طاولات حسب الطلب",
+        "target": {
+          "kind": "category",
+          "category": "tables"
+        }
+      },
+      {
+        "id": "home-2",
+        "x": 73,
+        "y": 57,
+        "mobile_x": 52,
+        "mobile_y": 47,
+        "label_fr": "Salons personnalisables",
+        "label_ar": "صالونات حسب الطلب",
+        "target": {
+          "kind": "category",
+          "category": "canapes"
+        }
+      },
+      {
+        "id": "home-3",
+        "x": 37,
+        "y": 14,
+        "mobile_x": 50,
+        "mobile_y": 17,
+        "label_fr": "Lustres & luminaires",
+        "label_ar": "ثريات وإضاءة",
+        "target": {
+          "kind": "category",
+          "category": "lustres"
+        }
+      },
+      {
+        "id": "home-4",
+        "x": 74,
+        "y": 70,
+        "mobile_x": 83,
+        "mobile_y": 57,
+        "label_fr": "Objets de décoration",
+        "label_ar": "قطع ديكور",
+        "target": {
+          "kind": "category",
+          "category": "decoration"
+        }
+      }
+    ]
+  },
+  {
+    "key": "tables",
+    "title_fr": "L’art de recevoir",
+    "title_ar": "فن الضيافة",
+    "active": true,
+    "illustrative": true,
+    "image_url": "/images/showroom/tables.webp",
+    "mobile_url": null,
+    "hotspots": [
+      {
+        "id": "tables-1",
+        "x": 53,
+        "y": 58,
+        "mobile_x": 53,
+        "mobile_y": 58,
+        "label_fr": "Tables sur mesure",
+        "label_ar": "طاولات حسب الطلب",
+        "target": {
+          "kind": "category",
+          "category": "tables"
+        }
+      },
+      {
+        "id": "tables-2",
+        "x": 19,
+        "y": 42,
+        "mobile_x": 19,
+        "mobile_y": 42,
+        "label_fr": "Tables sur mesure",
+        "label_ar": "طاولات حسب الطلب",
+        "target": {
+          "kind": "category",
+          "category": "tables"
+        }
+      }
+    ]
+  },
+  {
+    "key": "canapes",
+    "title_fr": "Un confort qui vous ressemble",
+    "title_ar": "راحة على مقاسك",
+    "active": true,
+    "illustrative": true,
+    "image_url": "/images/showroom/canapes.webp",
+    "mobile_url": null,
+    "hotspots": [
+      {
+        "id": "canapes-1",
+        "x": 51,
+        "y": 53,
+        "mobile_x": 51,
+        "mobile_y": 53,
+        "label_fr": "Salons personnalisables",
+        "label_ar": "صالونات حسب الطلب",
+        "target": {
+          "kind": "category",
+          "category": "canapes"
+        }
+      },
+      {
+        "id": "canapes-2",
+        "x": 53,
+        "y": 73,
+        "mobile_x": 53,
+        "mobile_y": 73,
+        "label_fr": "Objets de décoration",
+        "label_ar": "قطع ديكور",
+        "target": {
+          "kind": "category",
+          "category": "decoration"
+        }
+      }
+    ]
+  },
+  {
+    "key": "lustres",
+    "title_fr": "La lumière, autrement",
+    "title_ar": "إضاءة بلمسة مختلفة",
+    "active": true,
+    "illustrative": true,
+    "image_url": "/images/showroom/lustres.webp",
+    "mobile_url": null,
+    "hotspots": [
+      {
+        "id": "lustres-1",
+        "x": 27,
+        "y": 24,
+        "mobile_x": 27,
+        "mobile_y": 24,
+        "label_fr": "Lustres & luminaires",
+        "label_ar": "ثريات وإضاءة",
+        "target": {
+          "kind": "category",
+          "category": "lustres"
+        }
+      },
+      {
+        "id": "lustres-2",
+        "x": 49,
+        "y": 26,
+        "mobile_x": 49,
+        "mobile_y": 26,
+        "label_fr": "Lustres & luminaires",
+        "label_ar": "ثريات وإضاءة",
+        "target": {
+          "kind": "category",
+          "category": "lustres"
+        }
+      },
+      {
+        "id": "lustres-3",
+        "x": 75,
+        "y": 24,
+        "mobile_x": 75,
+        "mobile_y": 24,
+        "label_fr": "Lustres & luminaires",
+        "label_ar": "ثريات وإضاءة",
+        "target": {
+          "kind": "category",
+          "category": "lustres"
+        }
+      }
+    ]
+  },
+  {
+    "key": "decoration",
+    "title_fr": "Le détail fait la différence",
+    "title_ar": "الجمال في التفاصيل",
+    "active": true,
+    "illustrative": true,
+    "image_url": "/images/showroom/decoration.webp",
+    "mobile_url": null,
+    "hotspots": [
+      {
+        "id": "decoration-1",
+        "x": 50,
+        "y": 51,
+        "mobile_x": 50,
+        "mobile_y": 51,
+        "label_fr": "Objets de décoration",
+        "label_ar": "قطع ديكور",
+        "target": {
+          "kind": "category",
+          "category": "decoration"
+        }
+      },
+      {
+        "id": "decoration-2",
+        "x": 66,
+        "y": 55,
+        "mobile_x": 66,
+        "mobile_y": 55,
+        "label_fr": "Objets de décoration",
+        "label_ar": "قطع ديكور",
+        "target": {
+          "kind": "category",
+          "category": "decoration"
+        }
+      },
+      {
+        "id": "decoration-3",
+        "x": 30,
+        "y": 40,
+        "mobile_x": 30,
+        "mobile_y": 40,
+        "label_fr": "Objets de décoration",
+        "label_ar": "قطع ديكور",
+        "target": {
+          "kind": "category",
+          "category": "decoration"
+        }
+      }
+    ]
+  }
+]
